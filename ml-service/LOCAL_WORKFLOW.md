@@ -172,7 +172,7 @@ embedding code, but no unapproved HTTP payload has been invented.
 
 `ml_dev.index_jobs` and `ml_dev.asset_states` are explicit, guarded development
 fixtures. They do not alter production media tables. `jobs init` refuses a
-production asset schema. This is not a claimed implementation of Mathew's V2xx
+production asset schema. This is not a claimed implementation of the media catalog's V2xx
 job schema or lifecycle. The production adapter must agree on fields, retries,
 leases, asset states, S3 references, and atomic completion before integration.
 

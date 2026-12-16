@@ -199,9 +199,8 @@ Backend: `media/MlSearchClient`, `MlResilienceConfiguration`, `SearchFailure`,
 `observability/SearchSliFilter`, and `SearchSliMetrics`. Security integration
 is isolated in `ManagementSecurityConfiguration`; application JWT/RBAC is
 unchanged. ML simulation is a development entry point without changes to the
-normal internal search contract. DevOps owns Prometheus/Compose/CI files;
-frontend owns its rendering boundary. These keep the historical workstream
-boundaries while Mathew coordinates the integrated project.
+normal internal search contract. Prometheus/Compose/CI files and the
+frontend rendering boundary remain separate components.
 
 ## Focused references
 

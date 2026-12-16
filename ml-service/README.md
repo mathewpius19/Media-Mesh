@@ -341,9 +341,9 @@ inference; adding media does not train or fine-tune the model.
 
 | Item | Purpose | Testing-only status |
 |---|---|---|
-| `asset_vectors` | Asset UUID, model version, embedding, optional frame timestamp | Application schema, owned by teammate 3 |
+| `asset_vectors` | Asset UUID, model version, embedding, optional frame timestamp | Application schema, owned by the ML service |
 | `assets(id UUID)` from `dev/bootstrap_assets.sql` | Minimal FK prerequisite while the backend catalog is unavailable | **Local fixture only**, not the production catalog |
-| `ml_dev.index_jobs` | Standalone queue with attempts, availability, claim token, lease, and error code | **Local adapter/fixture only**, not teammate 2's job schema |
+| `ml_dev.index_jobs` | Standalone queue with attempts, availability, claim token, lease, and error code | **Local adapter/fixture only**, not the media catalog's job schema |
 | `ml_dev.asset_states` | Demonstrates local `PROCESSING`, `READY`, and `FAILED` states | **Local fixture only**, not production metadata |
 | `ml_schema_migrations` / local migration CLI | Checksummed standalone vector-migration history | **Local development workflow**; production uses backend Flyway |
 | Evaluation manifests, queries, and baselines | Repeatable retrieval demonstration and attribution | **Evaluation only**, not training data or a runtime requirement |
@@ -359,7 +359,7 @@ timestamps. Model-version and uniqueness indexes support the current small exact
 search. Approximate vector indexes are deferred until scale measurements justify them.
 
 Production integration must confirm the asset-ID and job/status contracts with
-teammate 2. The local fixture runner is guarded against production-style assets.
+the media catalog. The local fixture runner is guarded against production-style assets.
 Do not mix its migration history with backend Flyway on the same database.
 
 ## End-to-end indexing flow
@@ -662,8 +662,7 @@ docker compose run --rm ml-tools python -m mediamesh_ml.index --asset-id 0000000
 ## API contract
 
 The [current integrated contract](../docs/contracts/README.md) documents the
-Spring/ML handoff. The [original assignment](../docs/team/03_PERSON_3_ML_RETRIEVAL.md)
-provides historical scope. Internal search retains its route, field names,
+Spring/ML handoff. Internal search retains its route, field names,
 response nesting and timestamp semantics.
 
 ### `POST /internal/search`
@@ -883,8 +882,7 @@ ml-service/
   data/media/, outputs/        # Ignored local data and generated artifacts
 ```
 
-- [Original teammate 3 assignment](../docs/team/03_PERSON_3_ML_RETRIEVAL.md)
-- [Team ownership and shared contracts](../docs/team/00_TEAM_OVERVIEW.md)
+- [API contract](../docs/contracts/README.md)
 - [Historical ML integration decisions](CONTRACT_NOTES.md)
 - [Additional local walkthrough](LOCAL_WORKFLOW.md)
 - [Dummy frontend guide](dev-ui/README.md)

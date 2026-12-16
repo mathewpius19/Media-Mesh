@@ -2,7 +2,7 @@
 
 ## Project state
 
-This repository implements the Python ML service, Spring media catalog, React frontend and Docker Compose infrastructure. Azure Blob Storage is the media store, with Azurite locally. Read `README.md`, `docs/team/00_TEAM_OVERVIEW.md`, and `docs/contracts/README.md` before changing integration contracts.
+This repository implements the Python ML service, Spring media catalog, React frontend and Docker Compose infrastructure. Azure Blob Storage is the media store, with Azurite locally. Read `README.md` and `docs/contracts/README.md` before changing integration contracts.
 
 ## Commands
 
@@ -68,7 +68,7 @@ The local API runs on port 8001 and the optional test UI on port 8002 by default
 
 ## Repository conventions
 
-- Respect exclusive ownership boundaries. Shared routes, DTO field names, role names, statuses, error codes, shared Spring configuration, Compose, and CI require a reviewed interface change. The route contracts are in `docs/team/00_TEAM_OVERVIEW.md`.
+- Respect component boundaries. Shared routes, DTO field names, role names, statuses, error codes, shared Spring configuration, Compose, and CI require a reviewed interface change. The route contracts are in `docs/contracts/README.md`.
 - The roles are `ADMIN`, `UPLOADER`, and `RESEARCHER`; roles may be combined. Authorization is `401` for unauthenticated/expired/invalid tokens and `403` for authenticated insufficient permissions.
 - Asset states are `UPLOADING`, `PROCESSING`, `READY`, and `FAILED`. Searchable assets must be `READY` in production filtering.
 - Use stable UUID principal names at the Spring/ML/database boundary. An authenticated principal must be a UUID, and asset ownership checks must use that owner ID.

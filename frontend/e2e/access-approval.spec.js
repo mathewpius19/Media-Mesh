@@ -35,7 +35,7 @@ test("new user requests both roles and waits for approval", async ({ page }) => 
 
 test("administrator approves requests without extra-admin controls", async ({ page }) => {
   let requests = [{ id: "request-1", user: member, roles: ["UPLOADER", "RESEARCHER"], status: "PENDING" }];
-  const admin = { ...member, id: "admin", displayName: "Sagar Parker", email: "sagar.parker@sjsu.edu", roles: ["ADMIN"], primaryAdmin: true };
+  const admin = { ...member, id: "admin", displayName: "Workspace Owner", email: "admin@example.org", roles: ["ADMIN"], primaryAdmin: true };
   await page.route("**/api/admin/users", route => route.fulfill({ json: [admin, member] }));
   await page.route("**/api/admin/access-requests", route => route.fulfill({ json: requests }));
   await page.route("**/api/admin/access-requests/request-1/decision", async route => {
@@ -73,7 +73,7 @@ test("API rejection shows an error without sending the user back to login", asyn
 
 
 test("administrator can find a member and save both access roles", async ({ page }) => {
-  const admin = { ...member, id: "admin", displayName: "Workspace Owner", email: "sagar.parker@sjsu.edu", roles: ["ADMIN"], primaryAdmin: true };
+  const admin = { ...member, id: "admin", displayName: "Workspace Owner", email: "admin@example.org", roles: ["ADMIN"], primaryAdmin: true };
   let target = { ...member };
   await page.route("**/api/admin/users", route => route.fulfill({ json: [target, admin] }));
   await page.route("**/api/admin/access-requests", route => route.fulfill({ json: [] }));
@@ -98,7 +98,7 @@ test("administrator can find a member and save both access roles", async ({ page
 
 
 test("admin manages personal workspace roles inside Admin without an Access tab", async ({ page }) => {
-  let admin = { ...member, id: "admin", displayName: "Workspace Owner", email: "sagar.parker@sjsu.edu", roles: ["ADMIN"], primaryAdmin: true };
+  let admin = { ...member, id: "admin", displayName: "Workspace Owner", email: "admin@example.org", roles: ["ADMIN"], primaryAdmin: true };
   await page.route("**/api/admin/users", route => route.fulfill({ json: [admin] }));
   await page.route("**/api/admin/access-requests", route => route.fulfill({ json: [] }));
   await open(page, admin);

@@ -1,7 +1,7 @@
 # ML integration checkpoint
 
-The [original assignment](../docs/team/03_PERSON_3_ML_RETRIEVAL.md) and
-[team contract](../docs/team/00_TEAM_OVERVIEW.md) remain authoritative.
+Historical notes from integrating the ML service. The
+[API contract](../docs/contracts/README.md) is authoritative.
 
 ## Preserved interfaces
 
@@ -21,22 +21,22 @@ The [original assignment](../docs/team/03_PERSON_3_ML_RETRIEVAL.md) and
 - Model evaluated locally: CLIP revision
   `327ab6726d33c0e22f920c83f2ff9e4bd38ca37f`, 512 dimensions, L2 normalized,
   `rgb-l2-v1` preprocessing. See MODEL.md for measured quality and limitations.
-- Mathew: `assets.id` type, V2xx prerequisites, job fields, claim fencing,
+- Media catalog: `assets.id` type, V2xx prerequisites, job fields, claim fencing,
   retries/leases, and atomic vector/job/asset completion behavior. Python
   protocols describe capabilities, not a competing production table schema.
-- `/internal/embed-media` appears in the team overview; exact JSON is not
+- `/internal/embed-media` appeared in the original design; exact JSON is not
   frozen. Confirm whether an HTTP endpoint is required or shared Python
   functions are the accepted handoff. Do not silently remove the route.
 - This plan uses separate API and worker containers sharing Python code;
-  confirm this against the overview's single-process recommendation.
+  confirm this against the original single-process recommendation.
 - Agree on search defaults/maximum limits, candidate overfetch for backend
   filters, media format/size/duration limits, and error-body format.
-- Joel: private service networking, model cache, resource requirements, and
+- Infrastructure: private service networking, model cache, resource requirements, and
   shared Compose/CI integration. The Compose file here is standalone only.
 
 Steps 1–7 implement local embeddings/indexing, vector persistence, a leased
 worker, and HTTP search. The local V300 migration assumes UUID asset IDs until
-teammate 2 confirms the FK contract. `ml_dev` job/status fixtures are separate
+the media catalog confirms the FK contract. `ml_dev` job/status fixtures are separate
 from production metadata; no V2xx table has been changed. Completion uses the
 transaction-aware vector helper to commit vectors/job/local READY atomically.
 

@@ -368,7 +368,7 @@ The Spring Boot endpoint `POST /api/search` performs JWT and role validation, ca
 - Generate one vector for an image and separately indexed timestamped keyframes for videos.
 - Support idempotent reindexing by asset, model version, and frame position.
 - Keep only a small evaluation set of images/videos for the MVP; avoid native audio embeddings and expensive video understanding.
-- Teammate 2 owns asset metadata and indexing-job schema; Teammate 3 owns vectors, ML inference, and worker execution. Agree on job claiming and state transitions before integration.
+- The media catalog owns asset metadata and indexing-job schema; the ML service owns vectors, ML inference, and worker execution. Agree on job claiming and state transitions before integration.
 
 ## 9. Security, failure handling and operating assumptions
 
@@ -413,7 +413,7 @@ The Spring Boot endpoint `POST /api/search` performs JWT and role validation, ca
 | Deployment | Docker Compose + S3 + hosted IdP | Cloud deployment separately if specifically graded |
 | CI/CD | GitHub + Jenkins pipeline | Other CI services only if course permits |
 
-**Recommendation:** Approve the MVP above, select a single SSO provider and verify the proposed expiry behavior. Restricted collections are excluded unless specifically required. Existing teammate workstreams can proceed after the shared API and job contracts are confirmed.
+**Recommendation:** Approve the MVP above, select a single SSO provider and verify the proposed expiry behavior. Restricted collections are excluded unless specifically required. Component implementation can proceed after the shared API and job contracts are confirmed.
 
 ## 12. Non-goals and project success boundary
 

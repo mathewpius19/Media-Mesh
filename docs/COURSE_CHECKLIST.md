@@ -2,10 +2,7 @@
 
 This maps the supplied security and reliability slides to the actual project.
 Repository-owned changes are implemented; external account controls are not
-claimed without authenticated verification. Current local `origin` points to
-`sagarparker/CMPE_272_PROJECT`, while the supplied project URL is
-`mathewpius19/Media-Mesh`. No remotes were changed or settings applied to the
-other owner's repository.
+claimed without authenticated verification.
 
 ## Security slide
 

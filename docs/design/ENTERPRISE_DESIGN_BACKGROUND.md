@@ -41,16 +41,16 @@ The Python search service exposes `POST /internal/search` to Spring Boot. A rese
 
 The ML service is a standalone MediaMesh component with its own Python implementation, model selection, vectors and worker. Its origin or internal implementation history is irrelevant to the public project specification.
 
-## 5. Team interface boundaries
+## 5. Component interface boundaries
 
-| Owner | Owns | Integrates through |
+| Component | Responsibility | Integrates through |
 |---|---|---|
-| Teammate 1 | OIDC/JWT validation, roles, admin APIs, audit | Shared Spring security interface and `users` / `user_roles` |
-| Teammate 2 | Asset catalog, S3 signed URLs, indexing-job schema, public search endpoint | Spring APIs and database asset/job contract |
-| Teammate 3 | Python model, embedding/indexing worker, vectors, internal search | `/internal/search`, `asset_vectors`, agreed `index_jobs` contract |
-| Teammate 4 | React portal, Docker Compose, Jenkins, demo integration | Stable public `/api/...` contract and mock fixtures |
+| Identity & RBAC | OIDC/JWT validation, roles, admin APIs, audit | Shared Spring security interface and `users` / `user_roles` |
+| Media catalog | Asset catalog, S3 signed URLs, indexing-job schema, public search endpoint | Spring APIs and database asset/job contract |
+| ML & retrieval | Python model, embedding/indexing worker, vectors, internal search | `/internal/search`, `asset_vectors`, agreed `index_jobs` contract |
+| Frontend & DevOps | React portal, Docker Compose, Jenkins, demo integration | Stable public `/api/...` contract and mock fixtures |
 
-Do not let multiple teammates independently edit the same schema migration or implementation package. Freeze request/response JSON, migration namespaces, image/model dimensions, and the job-lease handshake at the first integration checkpoint.
+Keep each schema migration namespace and implementation package within one component. Freeze request/response JSON, migration namespaces, image/model dimensions, and the job-lease handshake at the first integration checkpoint.
 
 ## 6. Deferred capabilities
 
@@ -68,6 +68,6 @@ These are not required to demonstrate the enterprise MVP and should not block th
 2. Approve and test access-token lifetime and absolute/idle session behavior.
 3. Approve the single internal media library accessible to all `RESEARCHER` users; decide whether restricted collections are genuinely required.
 4. Agree supported sample image/video formats, upload size caps, S3 budget and AWS region.
-5. Freeze `POST /api/search`, indexing job states, and CLIP model/vector dimensions in the team contract.
+5. Freeze `POST /api/search`, indexing job states, and CLIP model/vector dimensions in the API contract.
 
-After those approvals, the [stakeholder design](NATGEO_STAKEHOLDER_DESIGN.md) and [shared team overview](../team/00_TEAM_OVERVIEW.md) define the implementation baseline.
+After those approvals, the [stakeholder design](NATGEO_STAKEHOLDER_DESIGN.md) and [API contract](../contracts/README.md) define the implementation baseline.

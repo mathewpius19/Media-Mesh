@@ -35,9 +35,7 @@ Read [the implementation walkthrough](docs/IMPLEMENTATION.md)
 to learn how the checkpoints fit together, and [the API contract](docs/contracts/README.md)
 for routes and JSON examples.
 
-Presentation sources and the timed live-demo speaker script are under
-[docs/presentation](docs/presentation/); the generated
-[speaker script PDF](output/pdf/MediaMesh_Presentation_Script.pdf) is also tracked.
+The project demo slide deck is under [docs/presentation](docs/presentation/).
 
 The [course slide checklist](docs/COURSE_CHECKLIST.md) maps each security and
 reliability requirement to implementation, tests, presentation evidence, and
