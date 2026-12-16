@@ -1,8 +1,5 @@
 # MediaMesh — Enterprise Media Discovery for National Geographic
 
-> **Status:** Integrated MVP implemented; local acceptance verified.
-> **Context:** CMPE 272 student project. National Geographic is a **hypothetical enterprise customer scenario**; this is not an official NatGeo product or integration.
-
 MediaMesh is a secure, searchable media library for editorial teams. A wildlife photographer or archive assistant can upload photographs and documentary clips to private object storage. A footage researcher can then search using natural language—without knowing filenames—and retrieve authorized photos or approximate matching video moments. A media administrator decides who can upload and who can search.
 
 **Example:** A researcher preparing a feature on elephants searches for **“elephants drinking at a watering hole at sunset.”** MediaMesh finds visually similar photographs and sampled frames from documentary clips, and displays uploader-provided species, location, capture date, contributor and usage notes.
@@ -36,8 +33,7 @@ and [media attribution](ml-service/evaluation/DEMO_ATTRIBUTION.md).
 See [the runbook](infra/README.md) for testing and Azure deployment.
 Read [the implementation walkthrough](docs/IMPLEMENTATION.md)
 to learn how the checkpoints fit together, and [the API contract](docs/contracts/README.md)
-for routes and JSON examples. The historical team assignments below describe
-workstream scope; Mathew now owns all workstreams.
+for routes and JSON examples.
 
 Presentation sources and the timed live-demo speaker script are under
 [docs/presentation](docs/presentation/); the generated
@@ -360,37 +356,22 @@ Media-Mesh/
 ├── docs/
 │   ├── architecture/           # Component diagram and deployment reference
 │   ├── design/                 # NatGeo stakeholder architecture and design background
-│   ├── team/                   # Shared plan plus four individual task assignments
 │   └── contracts/              # Contract freeze and integration guidance
-├── backend/                    # Teammates 1 and 2: separate Java packages
-├── ml-service/                 # Teammate 3: embedding, indexing and retrieval
-├── frontend/                   # Teammate 4: React portal
-├── infra/                      # Teammate 4: local/deployment definitions
+├── backend/                    # Spring Boot API: identity, RBAC, media catalog
+├── ml-service/                 # Embedding, indexing and retrieval
+├── frontend/                   # React portal
+├── infra/                      # Local and deployment definitions
 ├── compose.yaml                # Local stack (Azurite, Keycloak dev realm)
 ├── compose.deploy.yaml         # Azure VM deployment
 ├── .github/workflows/          # GitHub Actions CI
 └── Jenkinsfile                 # Jenkins pipeline
 ```
 
-**The source directories now contain the integrated implementation.** Original team documents remain as design and ownership history; use the runbook and current API contract for executable instructions.
-
-## Team ownership
-
-| Teammate | Exclusive responsibility | Task document |
-|---|---|---|
-| Sonit | Enterprise identity, JWT, RBAC, admin APIs, audit | [Identity & RBAC](docs/team/01_PERSON_1_IDENTITY_RBAC.md) |
-| Mathew | Media catalog, metadata APIs, Azure Blob Storage, indexing job lifecycle | [Media Backend & Azure Blob Storage](backend/README.md#azure-deployment-storage) |
-| Sagar | EmbeddingGemma 2, hybrid retrieval, video keyframes, pgvector integration | [ML & Search](docs/team/03_PERSON_3_ML_RETRIEVAL.md) |
-| Joel | React portal, local orchestration, Jenkins, integration demo | [Frontend & DevOps](docs/team/04_PERSON_4_FRONTEND_DEVOPS.md) |
-
-Start with the [shared team overview and API contracts](docs/team/00_TEAM_OVERVIEW.md). Shared interface changes require a PR review before modifying another person's owned code.
-
 ## Project documentation
 
 - [NatGeo stakeholder system design](docs/design/NATGEO_STAKEHOLDER_DESIGN.md) — detailed use case, exact metadata, decisions, five sequence flows.
 - [Enterprise design background](docs/design/ENTERPRISE_DESIGN_BACKGROUND.md) — prior design rationale and alternatives.
-- [Team work allocation](docs/team/00_TEAM_OVERVIEW.md) — ownership rules, routes, sample request/response payloads, checkpoints.
-- [Integration guidelines](docs/contracts/README.md) — source ownership and contract freeze checklist.
+- [API contract](docs/contracts/README.md) — routes, request/response examples and integration guidance.
 
 ## Acceptance demonstration
 
